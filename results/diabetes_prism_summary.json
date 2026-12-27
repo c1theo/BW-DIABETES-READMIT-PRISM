@@ -1,0 +1,762 @@
+{
+  "benchmark": "Official UCI #296 Diabetes 130-US Hospitals (1999-2008) 30-Day Clinical Readmission & Patient-Disjoint Discharge Safety",
+  "method": "BW-DIABETES-READMIT-PRISM",
+  "date": "2026-12-27",
+  "cohort_stats": {
+    "n_encounters": 101766,
+    "n_unique_patients": 71518,
+    "n_readmit_lt30": 11357,
+    "prevalence_lt30": 0.11159915885462728,
+    "n_discharge_eligible": 99343,
+    "n_expired_hospice": 2423,
+    "n_numeric_features": 79,
+    "n_categorical_features": 14,
+    "hostile_test_patient_corruption_drift": 0.0
+  },
+  "mean_simplex_weights": {
+    "B0_LogReg_L2": 0.21372569879392928,
+    "F1_LightGBM": 0.06756338752716694,
+    "F2_CatBoost": 0.48953188746400933,
+    "F3_XGBoost": 0.08328132925700485,
+    "F4_Clinical_EntityEmbed_ResMLP": 0.14589769695788965
+  },
+  "mean_stack_temp": 1.0298859463672634,
+  "mean_stack_bias": 0.1325922375431025,
+  "patient_disjoint_metrics_all_101766": {
+    "B0_LogReg_L2": {
+      "auroc": 0.6792066023912874,
+      "auprc": 0.2220374252769201,
+      "brier": 0.09441482999924113,
+      "logloss": 0.3283490925287096,
+      "ece": 0.0036633573536096753,
+      "recall_top20": 0.3953508849167914,
+      "fpr_top20": 0.17546925637934277,
+      "ppv_top20": 0.2205954603517736
+    },
+    "F1_LightGBM": {
+      "auroc": 0.6611865807061668,
+      "auprc": 0.20819245265854988,
+      "brier": 0.09557170235547358,
+      "logloss": 0.33417900266666156,
+      "ece": 0.015452214485385609,
+      "recall_top20": 0.3721933609227789,
+      "fpr_top20": 0.17837825880166797,
+      "ppv_top20": 0.20767416723985457
+    },
+    "F2_CatBoost": {
+      "auroc": 0.6908654700579474,
+      "auprc": 0.2485390618035142,
+      "brier": 0.09298494117718237,
+      "logloss": 0.32389768659921464,
+      "ece": 0.002737736111645984,
+      "recall_top20": 0.40891080390948314,
+      "fpr_top20": 0.17376588613965424,
+      "ppv_top20": 0.22816154072909503
+    },
+    "F3_XGBoost": {
+      "auroc": 0.663279441822568,
+      "auprc": 0.2064932476423327,
+      "brier": 0.0955284818711435,
+      "logloss": 0.33323216859957716,
+      "ece": 0.013308499294862467,
+      "recall_top20": 0.36972792110592584,
+      "fpr_top20": 0.17868796248161134,
+      "ppv_top20": 0.20629851626215978
+    },
+    "F4_Clinical_EntityEmbed_ResMLP": {
+      "auroc": 0.6545397730671111,
+      "auprc": 0.20856330014734248,
+      "brier": 0.09667458321550988,
+      "logloss": 0.34542310690056494,
+      "ece": 0.029368545305031614,
+      "recall_top20": 0.35995421326054416,
+      "fpr_top20": 0.17991571635567255,
+      "ppv_top20": 0.2008450427434411
+    },
+    "Abl_NoICD9Clinical": {
+      "auroc": 0.6812875933318022,
+      "auprc": 0.23302523529801414,
+      "brier": 0.09378522703365265,
+      "logloss": 0.3265061631879976,
+      "ece": 0.002945864611359637,
+      "recall_top20": 0.4027472043673505,
+      "fpr_top20": 0.17454014533951265,
+      "ppv_top20": 0.224722413284858
+    },
+    "Abl_NoMedTrajectory": {
+      "auroc": 0.6598259856563143,
+      "auprc": 0.2073187579213852,
+      "brier": 0.09563645192525423,
+      "logloss": 0.33452071126821764,
+      "ece": 0.016074997142752456,
+      "recall_top20": 0.3719292066566875,
+      "fpr_top20": 0.17841144133880477,
+      "ppv_top20": 0.20752677606367298
+    },
+    "Abl_NoPriorUtil": {
+      "auroc": 0.6463942159644277,
+      "auprc": 0.193184170917737,
+      "brier": 0.09635994525909203,
+      "logloss": 0.3372518928279541,
+      "ece": 0.01494612213517271,
+      "recall_top20": 0.35097296821343665,
+      "fpr_top20": 0.1810439226183234,
+      "ppv_top20": 0.19583374275326718
+    },
+    "Abl_EqualAvg": {
+      "auroc": 0.6848307400328215,
+      "auprc": 0.23689185933780582,
+      "brier": 0.09367478230814001,
+      "logloss": 0.32602088042096605,
+      "ece": 0.005692862618753972,
+      "recall_top20": 0.40142643303689357,
+      "fpr_top20": 0.17470605802519662,
+      "ppv_top20": 0.2239854574039501
+    },
+    "BW_DIABETES_PRISM": {
+      "auroc": 0.6902319758729851,
+      "auprc": 0.24507471086405397,
+      "brier": 0.09317049200676171,
+      "logloss": 0.3241929316701146,
+      "ece": 0.0016137584852164745,
+      "recall_top20": 0.40864664964339176,
+      "fpr_top20": 0.17379906867679104,
+      "ppv_top20": 0.22801414955291344
+    }
+  },
+  "discharge_eligible_metrics_99343": {
+    "B0_LogReg_L2": {
+      "auroc": 0.6730661368478549,
+      "auprc": 0.22245810738891814,
+      "brier": 0.09629929744152765,
+      "logloss": 0.3343653988906275,
+      "ece": 0.00375557454344989,
+      "recall_top20": 0.39048965882976844,
+      "fpr_top20": 0.17552170307512296,
+      "ppv_top20": 0.22235643464693744
+    },
+    "F1_LightGBM": {
+      "auroc": 0.6545045911708436,
+      "auprc": 0.208507689873904,
+      "brier": 0.09749400021621621,
+      "logloss": 0.34046332106368027,
+      "ece": 0.015996037604475325,
+      "recall_top20": 0.36697896411525543,
+      "fpr_top20": 0.17854343454997784,
+      "ppv_top20": 0.20896874528159445
+    },
+    "F2_CatBoost": {
+      "auroc": 0.6849210574705489,
+      "auprc": 0.24901699050595844,
+      "brier": 0.09483869222884504,
+      "logloss": 0.32981444658108905,
+      "ece": 0.002637821000050727,
+      "recall_top20": 0.40339402510164396,
+      "fpr_top20": 0.17386315873178157,
+      "ppv_top20": 0.22970456490009564
+    },
+    "F3_XGBoost": {
+      "auroc": 0.6565064861142138,
+      "auprc": 0.20676478621798886,
+      "brier": 0.09745228359287147,
+      "logloss": 0.33946058820109754,
+      "ece": 0.013908438070753072,
+      "recall_top20": 0.36485769842672794,
+      "fpr_top20": 0.17881607197628055,
+      "ppv_top20": 0.20776083345915747
+    },
+    "F4_Clinical_EntityEmbed_ResMLP": {
+      "auroc": 0.6477175693219985,
+      "auprc": 0.2090549424590678,
+      "brier": 0.09860844109162165,
+      "logloss": 0.3519044956076022,
+      "ece": 0.029844047907342186,
+      "recall_top20": 0.3556655471097755,
+      "fpr_top20": 0.17999750082359223,
+      "ppv_top20": 0.20252654889526397
+    },
+    "Abl_NoICD9Clinical": {
+      "auroc": 0.6748532340310427,
+      "auprc": 0.23343216017867222,
+      "brier": 0.09566880815102972,
+      "logloss": 0.3327720215636574,
+      "ece": 0.003070390392638655,
+      "recall_top20": 0.39853279123210184,
+      "fpr_top20": 0.17448795283372526,
+      "ppv_top20": 0.22693643364034424
+    },
+    "Abl_NoMedTrajectory": {
+      "auroc": 0.6531387412820729,
+      "auprc": 0.20761801299189786,
+      "brier": 0.09756118627144121,
+      "logloss": 0.34082028693175825,
+      "ece": 0.016657518609356117,
+      "recall_top20": 0.36574155913028106,
+      "fpr_top20": 0.17870247304865441,
+      "ppv_top20": 0.20826413005183955
+    },
+    "Abl_NoPriorUtil": {
+      "auroc": 0.6394458860985743,
+      "auprc": 0.19354307378712982,
+      "brier": 0.09829448493471982,
+      "logloss": 0.34357898182105717,
+      "ece": 0.015505083707325852,
+      "recall_top20": 0.34709209828531024,
+      "fpr_top20": 0.18109941042156563,
+      "ppv_top20": 0.19764457194624793
+    },
+    "Abl_EqualAvg": {
+      "auroc": 0.6785956434684745,
+      "auprc": 0.23730192378306608,
+      "brier": 0.09555170311656612,
+      "logloss": 0.3321219580137716,
+      "ece": 0.005936045324929282,
+      "recall_top20": 0.39658829768428494,
+      "fpr_top20": 0.17473787047450273,
+      "ppv_top20": 0.2258291811364437
+    },
+    "BW_DIABETES_PRISM": {
+      "auroc": 0.6842245104946,
+      "auprc": 0.24554977030497777,
+      "brier": 0.09503260183738901,
+      "logloss": 0.3302642795219301,
+      "ece": 0.0016595062584886823,
+      "recall_top20": 0.4041011136644865,
+      "fpr_top20": 0.17377227958968067,
+      "ppv_top20": 0.23010720217424127
+    }
+  },
+  "paired_tests_vs_prism": {
+    "B0_LogReg_L2": {
+      "delong_auroc": {
+        "diff": 0.011025373481697631,
+        "se": 0.0009549069895156769,
+        "z": 11.546018201510531,
+        "p_two_sided": 7.732035777798733e-31
+      },
+      "wilcoxon_patient_nll": {
+        "n_patients": 71518,
+        "mean_nll_gain": 0.0035767407206124787,
+        "wins": 40645,
+        "ties": 0,
+        "losses": 30873,
+        "p_two_sided": 8.359048103436254e-267
+      }
+    },
+    "F1_LightGBM": {
+      "delong_auroc": {
+        "diff": 0.029045395166818255,
+        "se": 0.0014576429841494213,
+        "z": 19.926275146013975,
+        "p_two_sided": 2.408331403291704e-88
+      },
+      "wilcoxon_patient_nll": {
+        "n_patients": 71518,
+        "mean_nll_gain": 0.006358760194182302,
+        "wins": 30922,
+        "ties": 0,
+        "losses": 40596,
+        "p_two_sided": 3.731996803389344e-86
+      }
+    },
+    "F2_CatBoost": {
+      "delong_auroc": {
+        "diff": -0.0006334941849621689,
+        "se": 0.0006761308903550139,
+        "z": -0.9369401605501889,
+        "p_two_sided": 0.3487893395253574
+      },
+      "wilcoxon_patient_nll": {
+        "n_patients": 71518,
+        "mean_nll_gain": -7.201001602518819e-05,
+        "wins": 37487,
+        "ties": 0,
+        "losses": 34031,
+        "p_two_sided": 1.8632242912137116e-23
+      }
+    },
+    "F3_XGBoost": {
+      "delong_auroc": {
+        "diff": 0.026952534050417087,
+        "se": 0.0013760392406086748,
+        "z": 19.587038839455587,
+        "p_two_sided": 1.9945899317377662e-85
+      },
+      "wilcoxon_patient_nll": {
+        "n_patients": 71518,
+        "mean_nll_gain": 0.005829937553938348,
+        "wins": 31927,
+        "ties": 0,
+        "losses": 39591,
+        "p_two_sided": 1.4544269905646693e-50
+      }
+    },
+    "F4_Clinical_EntityEmbed_ResMLP": {
+      "delong_auroc": {
+        "diff": 0.03569220280587404,
+        "se": 0.0016920339269447982,
+        "z": 21.094259540245307,
+        "p_two_sided": 8.980039396107068e-99
+      },
+      "wilcoxon_patient_nll": {
+        "n_patients": 71518,
+        "mean_nll_gain": 0.010961450979935266,
+        "wins": 22123,
+        "ties": 0,
+        "losses": 49395,
+        "p_two_sided": 0.0
+      }
+    },
+    "Abl_NoICD9Clinical": {
+      "delong_auroc": {
+        "diff": 0.008944382541182905,
+        "se": 0.0013992352770292483,
+        "z": 6.392336362597253,
+        "p_two_sided": 1.633700237091523e-10
+      },
+      "wilcoxon_patient_nll": {
+        "n_patients": 71518,
+        "mean_nll_gain": 0.001519002705002597,
+        "wins": 36369,
+        "ties": 0,
+        "losses": 35149,
+        "p_two_sided": 2.410648395883921e-13
+      }
+    },
+    "Abl_NoMedTrajectory": {
+      "delong_auroc": {
+        "diff": 0.030405990216670786,
+        "se": 0.001512032140140653,
+        "z": 20.10935443068184,
+        "p_two_sided": 6.111402732885299e-90
+      },
+      "wilcoxon_patient_nll": {
+        "n_patients": 71518,
+        "mean_nll_gain": 0.006602134872166238,
+        "wins": 31407,
+        "ties": 0,
+        "losses": 40111,
+        "p_two_sided": 1.6194288508890076e-66
+      }
+    },
+    "Abl_NoPriorUtil": {
+      "delong_auroc": {
+        "diff": 0.04383775990855754,
+        "se": 0.0018532685658092165,
+        "z": 23.654294211490118,
+        "p_two_sided": 1.0661284115470931e-123
+      },
+      "wilcoxon_patient_nll": {
+        "n_patients": 71518,
+        "mean_nll_gain": 0.00975855413967581,
+        "wins": 35873,
+        "ties": 0,
+        "losses": 35645,
+        "p_two_sided": 7.676294390893294e-59
+      }
+    },
+    "Abl_EqualAvg": {
+      "delong_auroc": {
+        "diff": 0.0054012358401634986,
+        "se": 0.0005139596766299883,
+        "z": 10.509065371780082,
+        "p_two_sided": 7.84673109230743e-26
+      },
+      "wilcoxon_patient_nll": {
+        "n_patients": 71518,
+        "mean_nll_gain": 0.0003423014100072168,
+        "wins": 26770,
+        "ties": 0,
+        "losses": 44748,
+        "p_two_sided": 0.0
+      }
+    }
+  },
+  "repeat_patient_leakage_audit": {
+    "n_repeat_patient_encounters": 47021,
+    "n_repeat_patients": 16773,
+    "n_single_encounter_patients": 54745,
+    "naive_row_cv_lgb_auroc": 0.663798407996514,
+    "naive_row_cv_lgb_auprc": 0.21081994236048607,
+    "honest_disjoint_lgb_auroc": 0.6611865807061668,
+    "honest_disjoint_lgb_auprc": 0.20819245265854988,
+    "overall_auroc_inflation_pp": 0.2611827290347257,
+    "repeat_subset_naive_auroc": 0.5748654174530227,
+    "repeat_subset_disjoint_auroc": 0.57201886662161,
+    "repeat_subset_auroc_inflation_pp": 0.28465508314127197,
+    "repeat_subset_naive_auprc": 0.26124677470061247,
+    "repeat_subset_disjoint_auprc": 0.25945340098308395
+  },
+  "cms_hrrp_discharge_utility": {
+    "B0_LogReg_L2": {
+      "decision_threshold": 0.13333333333333333,
+      "intervention_rate": 0.258180531808266,
+      "readmit_capture_rate": 0.47019459364268734,
+      "ppv_intervened": 0.20324274948618407,
+      "net_savings_per_1000_usd": 67684.68840280644,
+      "treat_all_net_per_1000_usd": -81503.1542951477,
+      "gain_over_treat_all_per_1000_usd": 149187.84269795415
+    },
+    "F1_LightGBM": {
+      "decision_threshold": 0.13333333333333333,
+      "intervention_rate": 0.26290706129748637,
+      "readmit_capture_rate": 0.45364092630095976,
+      "ppv_intervened": 0.19256213791814614,
+      "net_savings_per_1000_usd": 58393.766090835845,
+      "treat_all_net_per_1000_usd": -81503.1542951477,
+      "gain_over_treat_all_per_1000_usd": 139896.92038598354
+    },
+    "F2_CatBoost": {
+      "decision_threshold": 0.13333333333333333,
+      "intervention_rate": 0.26116777705717037,
+      "readmit_capture_rate": 0.48806903231487186,
+      "ppv_intervened": 0.20855594852885845,
+      "net_savings_per_1000_usd": 73671.46198140834,
+      "treat_all_net_per_1000_usd": -81503.1542951477,
+      "gain_over_treat_all_per_1000_usd": 155174.61627655604
+    },
+    "F3_XGBoost": {
+      "decision_threshold": 0.13333333333333333,
+      "intervention_rate": 0.25437768999469373,
+      "readmit_capture_rate": 0.4409615215285727,
+      "ppv_intervened": 0.1934561749140495,
+      "net_savings_per_1000_usd": 57352.160839573145,
+      "treat_all_net_per_1000_usd": -81503.1542951477,
+      "gain_over_treat_all_per_1000_usd": 138855.31513472085
+    },
+    "F4_Clinical_EntityEmbed_ResMLP": {
+      "decision_threshold": 0.13333333333333333,
+      "intervention_rate": 0.2144724171137708,
+      "readmit_capture_rate": 0.3791494232631857,
+      "ppv_intervened": 0.1972876385961697,
+      "net_savings_per_1000_usd": 51436.62912957177,
+      "treat_all_net_per_1000_usd": -81503.1542951477,
+      "gain_over_treat_all_per_1000_usd": 132939.78342471947
+    },
+    "Abl_NoICD9Clinical": {
+      "decision_threshold": 0.13333333333333333,
+      "intervention_rate": 0.2616787532181672,
+      "readmit_capture_rate": 0.4800563529100995,
+      "ppv_intervened": 0.2047315058205032,
+      "net_savings_per_1000_usd": 70062.69284436846,
+      "treat_all_net_per_1000_usd": -81503.1542951477,
+      "gain_over_treat_all_per_1000_usd": 151565.84713951615
+    },
+    "Abl_NoMedTrajectory": {
+      "decision_threshold": 0.13333333333333333,
+      "intervention_rate": 0.2628382760450445,
+      "readmit_capture_rate": 0.4509113322180153,
+      "ppv_intervened": 0.1914535666218035,
+      "net_savings_per_1000_usd": 57285.83220328991,
+      "treat_all_net_per_1000_usd": -81503.1542951477,
+      "gain_over_treat_all_per_1000_usd": 138788.98649843762
+    },
+    "Abl_NoPriorUtil": {
+      "decision_threshold": 0.13333333333333333,
+      "intervention_rate": 0.26651337381836765,
+      "readmit_capture_rate": 0.43840803028968917,
+      "ppv_intervened": 0.1835779072339798,
+      "net_savings_per_1000_usd": 50215.69089872846,
+      "treat_all_net_per_1000_usd": -81503.1542951477,
+      "gain_over_treat_all_per_1000_usd": 131718.84519387616
+    },
+    "Abl_EqualAvg": {
+      "decision_threshold": 0.13333333333333333,
+      "intervention_rate": 0.24726332959927677,
+      "readmit_capture_rate": 0.463326582724311,
+      "ppv_intervened": 0.20911656002861345,
+      "net_savings_per_1000_usd": 70269.04860169408,
+      "treat_all_net_per_1000_usd": -81503.1542951477,
+      "gain_over_treat_all_per_1000_usd": 151772.2028968418
+    },
+    "BW_DIABETES_PRISM": {
+      "decision_threshold": 0.13333333333333333,
+      "intervention_rate": 0.27061100957097656,
+      "readmit_capture_rate": 0.5019811569956855,
+      "ppv_intervened": 0.20701550528341625,
+      "net_savings_per_1000_usd": 74772.02602047836,
+      "treat_all_net_per_1000_usd": -81503.1542951477,
+      "gain_over_treat_all_per_1000_usd": 156275.18031562606
+    }
+  },
+  "cms_hrrp_sensitivity_grid": {
+    "cost_300": {
+      "BW_DIABETES_PRISM": {
+        "decision_threshold": 0.08,
+        "intervention_rate": 0.5913566417074465,
+        "readmit_capture_rate": 0.8050541516245487,
+        "ppv_intervened": 0.15192755068128946,
+        "net_savings_per_1000_usd": 159505.63056423562,
+        "treat_all_net_per_1000_usd": 118496.84570485231,
+        "gain_over_treat_all_per_1000_usd": 41008.784859383304
+      },
+      "B0_LogReg_L2": {
+        "decision_threshold": 0.08,
+        "intervention_rate": 0.6079044081520351,
+        "readmit_capture_rate": 0.8059346658448534,
+        "ppv_intervened": 0.14795357558515454,
+        "net_savings_per_1000_usd": 154909.79305465482,
+        "treat_all_net_per_1000_usd": 118496.84570485231,
+        "gain_over_treat_all_per_1000_usd": 36412.9473498025
+      },
+      "F1_LightGBM": {
+        "decision_threshold": 0.08,
+        "intervention_rate": 0.5324076803647584,
+        "readmit_capture_rate": 0.7241348947785506,
+        "ppv_intervened": 0.15178752699285727,
+        "net_savings_per_1000_usd": 143325.8652202111,
+        "treat_all_net_per_1000_usd": 118496.84570485231,
+        "gain_over_treat_all_per_1000_usd": 24829.019515358785
+      }
+    },
+    "cost_500": {
+      "BW_DIABETES_PRISM": {
+        "decision_threshold": 0.13333333333333333,
+        "intervention_rate": 0.27061100957097656,
+        "readmit_capture_rate": 0.5019811569956855,
+        "ppv_intervened": 0.20701550528341625,
+        "net_savings_per_1000_usd": 74772.02602047836,
+        "treat_all_net_per_1000_usd": -81503.1542951477,
+        "gain_over_treat_all_per_1000_usd": 156275.18031562606
+      },
+      "B0_LogReg_L2": {
+        "decision_threshold": 0.13333333333333333,
+        "intervention_rate": 0.258180531808266,
+        "readmit_capture_rate": 0.47019459364268734,
+        "ppv_intervened": 0.20324274948618407,
+        "net_savings_per_1000_usd": 67684.68840280644,
+        "treat_all_net_per_1000_usd": -81503.1542951477,
+        "gain_over_treat_all_per_1000_usd": 149187.84269795415
+      },
+      "F1_LightGBM": {
+        "decision_threshold": 0.13333333333333333,
+        "intervention_rate": 0.26290706129748637,
+        "readmit_capture_rate": 0.45364092630095976,
+        "ppv_intervened": 0.19256213791814614,
+        "net_savings_per_1000_usd": 58393.766090835845,
+        "treat_all_net_per_1000_usd": -81503.1542951477,
+        "gain_over_treat_all_per_1000_usd": 139896.92038598354
+      }
+    },
+    "cost_750": {
+      "BW_DIABETES_PRISM": {
+        "decision_threshold": 0.2,
+        "intervention_rate": 0.10262759664327968,
+        "readmit_capture_rate": 0.2593114378797218,
+        "ppv_intervened": 0.28198008425890464,
+        "net_savings_per_1000_usd": 31550.321325393554,
+        "treat_all_net_per_1000_usd": -331503.15429514775,
+        "gain_over_treat_all_per_1000_usd": 363053.4756205413
+      },
+      "B0_LogReg_L2": {
+        "decision_threshold": 0.2,
+        "intervention_rate": 0.0960536918027632,
+        "readmit_capture_rate": 0.2321915998943383,
+        "ppv_intervened": 0.269769820971867,
+        "net_savings_per_1000_usd": 25131.183302871294,
+        "treat_all_net_per_1000_usd": -331503.15429514775,
+        "gain_over_treat_all_per_1000_usd": 356634.33759801905
+      },
+      "F1_LightGBM": {
+        "decision_threshold": 0.2,
+        "intervention_rate": 0.1130633020851758,
+        "readmit_capture_rate": 0.24672008452936514,
+        "ppv_intervened": 0.24352511733008864,
+        "net_savings_per_1000_usd": 18454.100583692,
+        "treat_all_net_per_1000_usd": -331503.15429514775,
+        "gain_over_treat_all_per_1000_usd": 349957.25487883977
+      }
+    }
+  },
+  "mondrian_conformal_triage": {
+    "alpha_0.10": {
+      "alpha": 0.1,
+      "target_coverage": 0.9,
+      "cov_no_readmit": 0.8999988939154288,
+      "cov_readmit30": 0.8999735845733908,
+      "cov_overall": 0.8999960694141462,
+      "rate_auto_safe_discharge": 0.2541025489849262,
+      "rate_auto_high_risk": 0.12115048247941355,
+      "rate_clinician_review": 0.6247469685356603,
+      "rate_empty": 0.0,
+      "auto_safe_miss_rate": 0.04393054642484241,
+      "auto_high_ppv": 0.26668829588774434
+    },
+    "alpha_0.05": {
+      "alpha": 0.05,
+      "target_coverage": 0.95,
+      "cov_no_readmit": 0.95014876837483,
+      "cov_readmit30": 0.9501628951307564,
+      "cov_overall": 0.9501503449089087,
+      "rate_auto_safe_discharge": 0.15241829294656367,
+      "rate_auto_high_risk": 0.06557199850637738,
+      "rate_clinician_review": 0.782009708547059,
+      "rate_empty": 0.0,
+      "auto_safe_miss_rate": 0.03649023273805686,
+      "auto_high_ppv": 0.32459163794395324
+    }
+  },
+  "subgroup_fairness_audit": {
+    "age_group": {
+      "Age_50_69": {
+        "n": 39739,
+        "prevalence": 0.1049346989103903,
+        "auroc": 0.6974852000094659,
+        "auprc": 0.24560000509332108,
+        "brier": 0.08787344566423211,
+        "ece": 0.0026680436735094857,
+        "tpr_top20": 0.4040767386091127,
+        "fpr_top20": 0.15305462621946075,
+        "mondrian_90_cov": 0.9048290092855885
+      },
+      "Age_70+": {
+        "n": 46058,
+        "prevalence": 0.11848104563810848,
+        "auroc": 0.6610664819723927,
+        "auprc": 0.2287785691062612,
+        "brier": 0.0997159040977137,
+        "ece": 0.00444970638155785,
+        "tpr_top20": 0.39600513102437235,
+        "fpr_top20": 0.20171916947858426,
+        "mondrian_90_cov": 0.8972816883060489
+      },
+      "Age_<50": {
+        "n": 15969,
+        "prevalence": 0.10833489886655395,
+        "auroc": 0.7387046973081747,
+        "auprc": 0.28939832233612445,
+        "brier": 0.08747387572025139,
+        "ece": 0.005868933631886326,
+        "tpr_top20": 0.4595375722543353,
+        "fpr_top20": 0.1460074443430016,
+        "mondrian_90_cov": 0.8957981088358695
+      },
+      "_summary_gaps": {
+        "auroc_gap": 0.07763821533578197,
+        "tpr_equal_opp_gap": 0.06353244122996293,
+        "fpr_gap": 0.055711725135582646
+      }
+    },
+    "race": {
+      "AfricanAmerican": {
+        "n": 19210,
+        "prevalence": 0.11218115564809995,
+        "auroc": 0.683483284936615,
+        "auprc": 0.22545008670912567,
+        "brier": 0.09473710354533968,
+        "ece": 0.003684102178137763,
+        "tpr_top20": 0.4139211136890951,
+        "fpr_top20": 0.18956317795367927,
+        "mondrian_90_cov": 0.888912024986986
+      },
+      "Asian": {
+        "n": 641,
+        "prevalence": 0.10140405616224649,
+        "auroc": 0.758573717948718,
+        "auprc": 0.32664784413866427,
+        "brier": 0.08134056258880255,
+        "ece": 0.012283064600020635,
+        "tpr_top20": 0.4153846153846154,
+        "fpr_top20": 0.10416666666666667,
+        "mondrian_90_cov": 0.9297971918876755
+      },
+      "Caucasian": {
+        "n": 76099,
+        "prevalence": 0.11290555723465485,
+        "auroc": 0.6905010457705759,
+        "auprc": 0.2515845772247525,
+        "brier": 0.09387667839107203,
+        "ece": 0.0012458668826346542,
+        "tpr_top20": 0.41084729981378026,
+        "fpr_top20": 0.17401158398388314,
+        "mondrian_90_cov": 0.9008134141053102
+      },
+      "Hispanic": {
+        "n": 2037,
+        "prevalence": 0.10407461953853707,
+        "auroc": 0.7379788058929956,
+        "auprc": 0.3087519851479203,
+        "brier": 0.08435225986168592,
+        "ece": 0.009550122648439149,
+        "tpr_top20": 0.4669811320754717,
+        "fpr_top20": 0.1567123287671233,
+        "mondrian_90_cov": 0.9096710849288169
+      },
+      "Missing": {
+        "n": 2273,
+        "prevalence": 0.08271007479102507,
+        "auroc": 0.6501785805398235,
+        "auprc": 0.14637957248743586,
+        "brier": 0.07435198211560687,
+        "ece": 0.007297474198729623,
+        "tpr_top20": 0.22872340425531915,
+        "fpr_top20": 0.10215827338129496,
+        "mondrian_90_cov": 0.9397272327320721
+      },
+      "Other": {
+        "n": 1506,
+        "prevalence": 0.09628154050464807,
+        "auroc": 0.6823076338392157,
+        "auprc": 0.21577803275975058,
+        "brier": 0.08286870668359661,
+        "ece": 0.005116530095134576,
+        "tpr_top20": 0.3448275862068966,
+        "fpr_top20": 0.1278471711976488,
+        "mondrian_90_cov": 0.9143426294820717
+      },
+      "_summary_gaps": {
+        "auroc_gap": 0.1083951374088945,
+        "tpr_equal_opp_gap": 0.23825772782015256,
+        "fpr_gap": 0.08740490457238431
+      }
+    },
+    "gender": {
+      "Female": {
+        "n": 54708,
+        "prevalence": 0.11245156101484244,
+        "auroc": 0.6924150111929533,
+        "auprc": 0.24549368442672442,
+        "brier": 0.09375613265774645,
+        "ece": 0.0018686793029513498,
+        "tpr_top20": 0.41677503250975295,
+        "fpr_top20": 0.17935991432572698,
+        "mondrian_90_cov": 0.898186736857498
+      },
+      "Male": {
+        "n": 47055,
+        "prevalence": 0.1106152374880459,
+        "auroc": 0.6875304257807433,
+        "auprc": 0.24498007637082386,
+        "brier": 0.09249508545713121,
+        "ece": 0.0023136690906063284,
+        "tpr_top20": 0.3990393852065322,
+        "fpr_top20": 0.16735961768219831,
+        "mondrian_90_cov": 0.9020932950802253
+      },
+      "_summary_gaps": {
+        "auroc_gap": 0.004884585412210041,
+        "tpr_equal_opp_gap": 0.017735647303220747,
+        "fpr_gap": 0.012000296643528668
+      }
+    }
+  },
+  "null_shuffled_5seed": {
+    "per_seed_auroc": {
+      "seed_100": 0.5065624464120067,
+      "seed_101": 0.5005927009250273,
+      "seed_102": 0.4938234136790393,
+      "seed_103": 0.4968817720927535,
+      "seed_104": 0.5000778111066091
+    },
+    "mean_auroc": 0.4995876288430872,
+    "std_auroc": 0.004253148618890249
+  },
+  "artifacts": {
+    "replay_npz": {
+      "path": "results/diabetes_prism_replay.npz",
+      "bytes": 8330914,
+      "sha256": "a9b403a8d851244c7139a290b0a1e4de57535641752f81b8aebb07d35a6254a9"
+    }
+  },
+  "runtime_sec": 4246.91
+}

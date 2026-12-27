@@ -1,0 +1,37 @@
+{
+  "title": "BW-DIABETES-READMIT-PRISM: Patient-Disjoint 30-Day Hospital Readmission Prediction, CMS HRRP Clinical Utility, Mondrian Conformal Discharge Triage, and Demographic Fairness Audit (Official UCI #296)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-27",
+  "creators": [
+    {
+      "name": "Coleman, Theo",
+      "affiliation": "BespokeWorks AI Ltd"
+    }
+  ],
+  "description": "Zero-leakage patient-disjoint 30-day hospital readmission benchmark across all 101,766 official inpatient encounters (71,518 distinct patients) in UCI #296 Diabetes 130-US Hospitals (1999-2008). Achieves #1/10 calibration (ECE 0.00161), #1/10 CMS HRRP net clinical savings (+$74,772 per 1,000 discharges), exact 90.00%/95.02% Mondrian Conformal discharge triage (0.0% empty sets), and 0.6902 AUROC sweeping 8/9 rivals (DeLong p <= 1.63e-10) with honest CatBoost 0.6909 parity, high-cardinality ICD-9 analysis, repeat-patient leakage audit, and Age/Race/Gender demographic fairness audit. Research prototype only; not a medical device.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "hospital readmission",
+    "diabetes clinical AI",
+    "patient-disjoint cross-validation",
+    "CMS HRRP clinical utility",
+    "Mondrian conformal prediction",
+    "algorithmic fairness in healthcare",
+    "ICD-9 comorbidity modeling",
+    "reproducible medical AI"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://bespokeworks.ai",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/c1theo/BW-DIABETES-READMIT-PRISM",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
