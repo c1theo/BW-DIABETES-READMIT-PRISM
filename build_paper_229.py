@@ -1,7 +1,6 @@
 """Programmatically generate the 2-page A4 CC-BY-4.0 Paper #229 Bundle for
 BW-DIABETES-READMIT-PRISM straight from verified results/diabetes_prism_summary.json.
-Syncs into foundry-os/publications/paper_229_bw_diabetes_readmit_prism/ and stages
-cleanroom GitHub repo c1theo/BW-DIABETES-READMIT-PRISM.
+Writes PREPRINT.md, PREPRINT.tex, PREPRINT.pdf, and publication metadata into paper/.
 Zero em/en dashes; zero @ symbols; zero absolute local paths inside outputs.
 """
 from __future__ import annotations
